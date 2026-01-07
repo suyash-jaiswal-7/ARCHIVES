@@ -1,0 +1,366 @@
+/* =====================
+   RESET
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =====================
+   BASE
+===================== */
+body {
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-y: auto;
+  animation: fadeIn 0.8s ease-in;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================
+   GLOBAL LINKS
+===================== */
+a {
+  transition: all 0.25s ease;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+}
+
+.logo {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  color: #f1f1f1;
+}
+
+.nav-links a {
+  margin-left: 28px;
+  text-decoration: none;
+  color: #9a9a9a;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+  color: #f1f1f1;
+}
+
+/* =====================
+   HOME — CENTER ENTRY
+===================== */
+.home.entry {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.entry-title {
+  font-size: clamp(3rem, 6vw, 3.8rem);
+  letter-spacing: 1.4px;
+  margin-bottom: 28px;
+}
+
+.entry-quote {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.entry-sub {
+  color: #aaa;
+  font-size: 1.1rem;
+  margin-bottom: 64px;
+  max-width: 520px;
+}
+/* =====================
+   HOME — VISUAL POLISH
+===================== */
+
+.entry-line {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: #777;
+  margin: 20px auto 0;
+}
+
+.entry-by {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #888;
+  letter-spacing: 0.4px;
+}
+
+
+/* =====================
+   TRANSLUCENT ACTIONS
+===================== */
+.entry-actions {
+  display: flex;
+  gap: 28px;
+}
+
+.cta.ghost {
+  padding: 14px 36px;
+  border-radius: 32px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #f1f1f1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.cta.ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* =====================
+   WRITINGS / READINGS LANDING
+===================== */
+.writings-list {
+  padding: 120px 40px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.writings-list h1 {
+  font-size: 2.6rem;
+  margin-bottom: 80px;
+  letter-spacing: 0.6px;
+}
+
+.writing-item {
+  margin-bottom: 80px;
+}
+
+.writing-item h2 {
+  font-size: 1.7rem;
+  font-weight: normal;
+  margin-bottom: 14px;
+}
+
+.writing-item h2 a {
+  text-decoration: none;
+  color: #f1f1f1;
+  position: relative;
+}
+
+.writing-item h2 a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 1px;
+  background: #777;
+  transition: width 0.3s ease;
+}
+
+.writing-item h2 a:hover::after {
+  width: 100%;
+}
+
+.excerpt {
+  color: #bdbdbd;
+  line-height: 1.8;
+  max-width: 640px;
+}
+
+.date {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* =====================
+   READING PAGE
+===================== */
+.reading {
+  max-width: 720px;
+  margin: 120px auto;
+  padding: 0 24px;
+}
+
+.reading h1 {
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+}
+
+.reading-date {
+  color: #777;
+  font-size: 0.85rem;
+  margin-bottom: 60px;
+}
+
+.reading-content {
+  font-size: 1.15rem;
+  line-height: 2;
+  color: #e0e0e0;
+}
+
+.reading-content p {
+  margin-bottom: 28px;
+}
+
+/* =====================
+   FRAMES (PHOTOGRAPHY)
+===================== */
+.frames {
+  max-width: 900px;
+  margin: 120px auto;
+  padding: 0 24px;
+}
+
+.frames-header h1 {
+  font-size: 2.6rem;
+  margin-bottom: 14px;
+}
+
+.frames-header p {
+  color: #aaa;
+  font-size: 1.05rem;
+  margin-bottom: 100px;
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+/* SAFE DEFAULT — NEVER INVISIBLE */
+.photo-entry {
+  opacity: 1;
+  transform: none;
+}
+
+/* IMAGE */
+.photo-entry img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  filter: grayscale(100%) contrast(0.95);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.photo-entry img:hover {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.01);
+}
+
+/* CAPTION — ALWAYS BELOW IMAGE */
+.caption {
+  margin: 18px auto 0 auto;  
+  max-width: 640px;
+  text-align: center;       
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #9a9a9a;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
+
+
+/* =====================
+   OPTIONAL SCROLL ANIMATION
+===================== */
+.photo-entry.animate {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.photo-entry.animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =====================
+   MOBILE TUNING
+===================== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px 24px;
+  }
+
+  .nav-links a {
+    margin-left: 18px;
+  }
+
+  .entry-actions {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .writings-list {
+    padding: 80px 24px;
+  }
+
+  .reading {
+    margin: 80px auto;
+  }
+
+  .frames {
+    margin: 80px auto;
+  }
+}
+/* =====================
+   FOOTER / SIGNATURE
+===================== */
+.site-footer {
+  margin: 160px auto 60px;
+  text-align: center;
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.site-footer .socials {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.site-footer a {
+  color: #888;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: #f1f1f1;
+}
+
+

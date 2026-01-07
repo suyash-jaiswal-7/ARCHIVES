@@ -1,0 +1,137 @@
+/* =====================
+   READING PAGE
+===================== */
+
+.reading {
+  max-width: 720px;
+  margin: 120px auto;
+  padding: 0 24px;
+
+  /* Gentle entry */
+  animation: riseUp 0.6s ease-out;
+}
+
+.reading h1 {
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+  letter-spacing: 0.6px;
+}
+
+.reading-date {
+  color: #777;
+  font-size: 0.85rem;
+  margin-bottom: 60px;
+}
+
+/* =====================
+   READING CONTENT
+===================== */
+
+.reading-content {
+  font-size: 1.15rem;
+  line-height: 2;
+  color: #e0e0e0;
+  letter-spacing: 0.2px;
+}
+
+.reading-content p {
+  margin-bottom: 28px;
+}
+
+/* =====================
+   SIGNATURE
+===================== */
+
+.signature {
+  text-align: right;
+  margin-top: 60px;
+  color: #aaa;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* =====================
+   SUBTLE LINKS
+===================== */
+
+.writing-link {
+  color: #f1f1f1;
+  text-decoration: none;
+  position: relative;
+}
+
+.writing-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 1px;
+  background: #777;
+  transition: width 0.3s ease;
+}
+
+.writing-link:hover::after {
+  width: 100%;
+}
+
+/* =====================
+   PHOTOGRAPHY ENTRIES
+===================== */
+
+.photo-entry {
+  margin-bottom: 100px;
+}
+
+.photo-entry img {
+  width: 100%;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.caption {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #aaa;
+  font-style: italic;
+  max-width: 620px;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================
+   MOBILE TUNING
+===================== */
+
+@media (max-width: 768px) {
+  .reading {
+    margin: 80px auto;
+  }
+
+  .reading h1 {
+    font-size: 2rem;
+  }
+
+  .reading-content {
+    font-size: 1.05rem;
+  }
+
+  .photo-entry {
+    margin-bottom: 70px;
+  }
+}
+
+
