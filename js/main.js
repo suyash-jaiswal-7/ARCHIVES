@@ -19,7 +19,7 @@ if (container && typeof writings !== "undefined") {
     container.appendChild(div);
   });
 }
-// Handle writing click & load single writing
+
 const params = new URLSearchParams(window.location.search);
 const writingId = params.get("id");
 
@@ -38,3 +38,6 @@ if (writingId && typeof writings !== "undefined") {
     }
   }
 }
+
+
+

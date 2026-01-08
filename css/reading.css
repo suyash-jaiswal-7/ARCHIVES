@@ -1,13 +1,11 @@
-/* =====================
-   READING PAGE
-===================== */
+
 
 .reading {
   max-width: 720px;
   margin: 120px auto;
   padding: 0 24px;
 
-  /* Gentle entry */
+
   animation: riseUp 0.6s ease-out;
 }
 
@@ -18,19 +16,17 @@
 }
 
 .reading-date {
-  color: #777;
+  color: silver;
   font-size: 0.85rem;
   margin-bottom: 60px;
 }
 
-/* =====================
-   READING CONTENT
-===================== */
+
 
 .reading-content {
   font-size: 1.15rem;
   line-height: 2;
-  color: #e0e0e0;
+  color: white;
   letter-spacing: 0.2px;
 }
 
@@ -38,24 +34,20 @@
   margin-bottom: 28px;
 }
 
-/* =====================
-   SIGNATURE
-===================== */
+
 
 .signature {
   text-align: right;
   margin-top: 60px;
-  color: #aaa;
+  color: silver;
   font-style: italic;
   font-size: 0.95rem;
 }
 
-/* =====================
-   SUBTLE LINKS
-===================== */
+
 
 .writing-link {
-  color: #f1f1f1;
+  color: white;
   text-decoration: none;
   position: relative;
 }
@@ -67,7 +59,7 @@
   bottom: -3px;
   width: 0%;
   height: 1px;
-  background: #777;
+  background: silver;
   transition: width 0.3s ease;
 }
 
@@ -75,9 +67,6 @@
   width: 100%;
 }
 
-/* =====================
-   PHOTOGRAPHY ENTRIES
-===================== */
 
 .photo-entry {
   margin-bottom: 100px;
@@ -92,14 +81,12 @@
 .caption {
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #aaa;
+  color: silver;
   font-style: italic;
   max-width: 620px;
 }
 
-/* =====================
-   ANIMATIONS
-===================== */
+
 
 @keyframes riseUp {
   from {
@@ -112,9 +99,6 @@
   }
 }
 
-/* =====================
-   MOBILE TUNING
-===================== */
 
 @media (max-width: 768px) {
   .reading {
