@@ -1,0 +1,142 @@
+.connect-page {
+    max-width: 720px;
+    margin: 120px auto;
+    padding: 0 24px;
+}
+
+.connect-links {
+    margin-top: 60px;
+}
+
+.connect-links a {
+    display: block;
+    color: silver;
+    text-decoration: none;
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+}
+
+.connect-links a:hover {
+    color: white;
+}
+
+.leave-trace,
+.visitor-notes {
+    margin-top: 120px;
+}
+
+.leave-trace h2,
+.visitor-notes h2 {
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+#guestbookForm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#guestbookForm input,
+#guestbookForm textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    padding: 12px 0;
+}
+
+#guestbookForm textarea {
+    min-height: 120px;
+}
+
+#guestbookForm input:focus,
+#guestbookForm textarea:focus {
+    outline: none;
+    border-bottom-color: silver;
+}
+.connect-links a {
+    position: relative;
+    width: fit-content;
+}
+
+.connect-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 1px;
+    background: silver;
+    transition: width 0.3s ease;
+}
+
+.connect-links a:hover::after {
+    width: 100%;
+}
+
+.trace-text {
+    color: silver;
+    margin-bottom: 40px;
+}
+.note {
+    margin-bottom: 60px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.note h3 {
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.note p {
+    color: silver;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.note span {
+    color: gray;
+    font-size: 0.8rem;
+}
+
+.email-block {
+    margin-bottom: 24px;
+}
+
+.email-address {
+    color: gray;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    letter-spacing: 0.2px;
+}
+
+.email-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.email-address {
+    color: gray;
+    font-size: 0.85rem;
+    letter-spacing: 0.2px;
+}
+
+.copy-btn {
+    background: transparent;
+    border: none;
+    color: silver;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: Arial, sans-serif;
+    transition: color 0.2s ease;
+}
+
+.copy-btn:hover {
+    color: white;
+}
