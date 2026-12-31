@@ -146,7 +146,7 @@ if(["home","photos","videos","writings","writing"].includes(page)){
   for(let i=0;i<(page==="home"?3:6);i++){const dummy=el("figure","photo-entry loading-frame");dummy.setAttribute("aria-hidden","true");dummy.append(el("div","media-button"),el("span","loading-caption"));placeholder.append(dummy);}
  }
  const {entries,offline}=await getPublicEntries();
- updateFilmArtwork(entries,offline);
+ if(page==="home")updateFilmArtwork(entries,offline);
  if(placeholder){placeholder.replaceChildren();placeholder.removeAttribute("aria-busy");}
  if(offline&&$("archive-status"))$("archive-status").textContent="Showing the original archive; live updates are temporarily unavailable.";
  if(page==="home")home(entries);

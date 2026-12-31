@@ -1,27 +1,18 @@
-import {getPublicEntries} from "./archive.js";
-
 // Curated from Suyash's existing photographs. Never use a hidden/removed photo
 // from the bundled legacy files when the public endpoint is unavailable.
-const sequences={
- home:["frame4","frame2","frame22","frame8","frame3"],
- readings:["frame5"],
- frames:["frame7","frame22","frame2"],
- motion:["frame33","frame3","frame10","frame2"],
- about:["frame6"],
- connect:["frame44"]
-};
-const focus={frame4:"50% 48%",frame2:"50% 58%",frame22:"50% 38%",frame8:"50% 59%",frame3:"50% 52%",frame5:"50% 64%",frame7:"50% 63%",frame33:"50% 56%",frame10:"50% 48%",frame6:"50% 54%",frame44:"50% 53%"};
-const limits={home:6,readings:1,frames:3,motion:4,about:1,connect:1};
+const homeSequence=["frame4","frame2","frame22","frame8","frame3"];
+const focus={frame4:"50% 48%",frame2:"50% 58%",frame22:"50% 38%",frame8:"50% 59%",frame3:"50% 52%"};
 export function selectFilmEntries(entries,kind){
+ if(kind!=="home")return [];
  const publicPhotos=(entries||[]).filter(e=>e.type==="photo"&&e.status==="published"&&e.visibility==="public"&&e.preview);
  const byId=new Map(publicPhotos.map(e=>[e.id,e]));
- const curated=(sequences[kind]||[]).map(id=>byId.get(id)).filter(Boolean);
+ const curated=homeSequence.map(id=>byId.get(id)).filter(Boolean);
  const featured=publicPhotos.filter(e=>e.featured);
- const wanted=kind==="home"&&curated.length===5?[...curated,...featured]:[...curated,...featured,...publicPhotos];
- return [...new Map(wanted.map(e=>[e.id,e])).values()].slice(0,Math.min(limits[kind]||1,kind==="home"&&curated.length===5&&!featured.some(e=>!curated.includes(e))?5:Infinity));
+ const wanted=curated.length===5?[...curated,...featured]:[...curated,...featured,...publicPhotos];
+ return [...new Map(wanted.map(e=>[e.id,e])).values()].slice(0,curated.length===5&&!featured.some(e=>!curated.includes(e))?5:6);
 }
 const running=new Set();
-const preference=typeof window!=="undefined"?matchMedia("(prefers-reduced-motion: reduce)"):null;
+const preference=typeof window!=="undefined"&&document.body?.dataset.page==="home"?matchMedia("(prefers-reduced-motion: reduce)"):null;
 let paused=false;
 if(preference)try{paused=localStorage.getItem("archives-ambient-paused")==="true";}catch{}
 function sync(){
@@ -48,7 +39,7 @@ function mountFilm(host,entries){
  if(!scene||!control)return;
  const hero=host.dataset.film==="home",credit=hero?host.querySelector("#hero-credit"):null;
  let current=null,index=-1,timer=null,next=null,offscreen=false,loading=false;
- const delay=hero?3000:host.dataset.film==="motion"?5200:7600;
+ const delay=3000;
  const canMove=()=>!paused&&!preference.matches&&!document.hidden&&!offscreen;
  function resetTimer(){
   clearTimeout(timer);timer=null;
@@ -80,7 +71,7 @@ function mountFilm(host,entries){
   if(credit)credit.textContent=still.entry.caption||still.entry.title||"";
   // Keep the outgoing photograph fully visible underneath during the dissolve.
   requestAnimationFrame(()=>requestAnimationFrame(()=>still.img.classList.add("is-active")));
-  if(old)setTimeout(()=>old.img.remove(),hero?1100:1900);
+  if(old)setTimeout(()=>old.img.remove(),1100);
   syncFilm();
  }
  async function findNext(){
@@ -112,12 +103,7 @@ let applied=false;
 export function updateFilmArtwork(entries,offline=false){
  if(applied||offline||typeof document==="undefined")return;
  applied=true;
- for(const host of document.querySelectorAll("[data-film]")){
+ for(const host of document.querySelectorAll('[data-film="home"]')){
   mountFilm(host,selectFilmEntries(entries,host.dataset.film));
  }
-}
-// About and Connect do not otherwise need the archive list. Other pages share
-// main.js's already-completed public request rather than issuing another fetch.
-if(preference&&document.querySelector("[data-film]")&&!document.body.dataset.page){
- getPublicEntries().then(({entries,offline})=>updateFilmArtwork(entries,offline));
 }
