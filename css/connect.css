@@ -6,13 +6,15 @@
 .email-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .email-address,.trace-text{color:var(--muted);font-size:14px}
 .copy-btn{border:1px solid var(--line);background:transparent;padding:4px 13px;border-radius:50px;cursor:pointer;color:var(--paper);font-size:13px}
-.leave-trace,.visitor-notes{margin:65px 0 10px}
-.leave-trace h2,.visitor-notes h2{font:400 38px/1.2 var(--serif);letter-spacing:-.04em;margin-bottom:10px}
+.leave-trace{margin:65px 0 10px}
+.leave-trace h2{font:400 38px/1.2 var(--serif);letter-spacing:-.04em;margin-bottom:10px}
 #guestbookForm{display:grid;gap:12px;margin-top:20px}
 #guestbookForm input,#guestbookForm textarea{border:1px solid var(--line);background:#aab7980c;padding:13px;border-radius:14px;min-height:45px}
 #guestbookForm textarea{min-height:110px;resize:vertical}
 #guestbookForm button{justify-self:start}
-.note{padding:20px 0;border-bottom:1px solid var(--line)}
-.note h3{font:400 22px var(--serif)}
-.note p{white-space:pre-wrap;color:#c3c1bb;overflow-wrap:anywhere}
-.note span{color:var(--muted);font-size:12px}
+#guestbookForm [hidden]{display:none!important}
+#guestbookForm button:disabled{opacity:.6;cursor:wait}
+.note-status{color:var(--muted);font-size:13px;line-height:1.5}
+.note-status:empty{display:none}
+.note-status[data-state="success"]{color:var(--accent2)}
+.note-status[data-state="error"]{color:#e6b494}

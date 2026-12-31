@@ -73,8 +73,13 @@ No GitHub edits or redeploys are needed for routine publishing. The Studio sends
 - Netlify site-wide Blobs stores may be shared across deploy contexts. Do not
   publish real private data into an unreviewed deploy-preview branch. Use a
   separate test site/storage or test with disposable data.
-- Existing Connect visitor notes remain browser-local, as in the original;
-  they are not a shared guestbook.
+- Connect uses Netlify Forms for private visitor notes (`visitor-note`).
+  Enable Forms detection in the project dashboard, then redeploy. In
+  Forms → Submission notifications, create an email notification for
+  `visitor-note` using the owner's recipient address. Confirm the address if
+  Netlify requests it. Only verified submissions generate notifications.
+  The site no longer publishes or stores new notes in browser localStorage.
+  Older browser-local notes are not migrated or deleted.
 
 ## Run locally
 
