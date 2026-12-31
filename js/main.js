@@ -150,7 +150,15 @@ if(["home","photos","videos","writings","writing"].includes(page)){
  if(placeholder){placeholder.replaceChildren();placeholder.removeAttribute("aria-busy");}
  if(offline&&$("archive-status"))$("archive-status").textContent="Showing the original archive; live updates are temporarily unavailable.";
  if(page==="home")home(entries);
- else if(page==="photos")loadGallery(entries,"photo");
+ else if(page==="photos"){
+  loadGallery(entries,"photo");
+  const art=$("motif-photo");
+  if(art&&!offline){
+   const photos=entries.filter(e=>e.type==="photo"&&e.preview);
+   const selected=photos.find(e=>e.featured&&e.id!=="frame4")||photos.find(e=>e.id==="frame7")||photos[0];
+   if(selected){art.addEventListener("load",()=>art.classList.add("motif-photo-ready"),{once:true});art.src=selected.preview;}
+  }
+ }
  else if(page==="videos")loadGallery(entries,"video");
  else if(page==="writings")loadGallery(entries,"writing");
  else writing(entries);
