@@ -67,7 +67,12 @@ function showViewer(index){
  const media=$("viewer-media"),desc=$("viewer-description");media.replaceChildren();media.classList.remove("media-error");desc.replaceChildren();$("viewer-number").textContent=(index+1)+" / "+list.length;
  $("viewer-previous").disabled=index===0;$("viewer-next").disabled=index===list.length-1;
  const title=entry.caption||entry.title;
- if(entry.type==="photo"){const img=el("img");img.alt=entry.title;media.append(img);loadPhoto(img,entry.media,media,{eager:true});}
+ if(entry.type==="photo"){
+  if(entry.preview&&entry.preview!==entry.media){
+   const thumb=el("img","viewer-preview");thumb.alt="";thumb.setAttribute("aria-hidden","true");media.append(thumb);loadPhoto(thumb,entry.preview,media,{eager:true});
+  }
+  const img=el("img","viewer-original");img.alt=entry.title;media.append(img);loadPhoto(img,entry.media,media,{eager:true});
+ }
  else{
   const video=el("video");readyVideo(video,media);video.src=entry.media;video.controls=true;video.playsInline=true;video.preload="metadata";media.append(video);
   const fallback=el("button","video-fallback button","Load complete clip if streaming fails");fallback.addEventListener("click",async()=>{
