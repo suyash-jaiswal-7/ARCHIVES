@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Words, frames, and things worth keeping. A personal archive by Suyash Jaiswal.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ambient.css">
   <link rel="icon" href="assets/favicon.svg">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -18,10 +19,8 @@
     </div>
   </nav>
   <main class="home entry">
-    <section class="home-hero">
-      <div class="hero-media">
-        <img id="hero-image" src="assets/images/frame4.jpg" alt="A sunset photographed by Suyash Jaiswal" fetchpriority="high">
-      </div>
+    <section class="home-hero" data-film="home">
+      <div class="hero-media film-scene" aria-hidden="true"></div>
       <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="hero-by">A personal archive by Suyash Jaiswal</p>
@@ -29,7 +28,8 @@
         <p class="entry-quote">Words, frames, and things worth keeping.</p>
         <div class="entry-actions"><a href="writings.html" class="cta ghost">Readings</a><a href="photography.html" class="cta ghost">Frames</a><a href="motion.html" class="cta ghost">Motion</a></div>
       </div>
-      <div class="hero-credit" id="hero-credit">Everyone was watching the sun.<br>Few noticed the silence after.</div>
+      <div class="hero-credit" id="hero-credit"></div>
+      <button class="motif-toggle hero-film-toggle" type="button" aria-label="Pause background slideshow" aria-pressed="false" title="Pause background slideshow" hidden><span aria-hidden="true"></span></button>
       <a class="scroll-indicator" href="#selected" aria-label="Explore the collection"><span></span> Scroll to explore</a>
     </section>
     <section class="home-collection" id="selected">

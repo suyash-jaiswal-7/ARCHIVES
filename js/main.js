@@ -1,4 +1,5 @@
 import {el,getPublicEntries,metadata,readingMinutes,dateLabel,formatWriting,readRemoteMedia} from "./archive.js";
+import { updateFilmArtwork, selectFilmEntries } from "./ambient.js";
 const $=id=>document.getElementById(id);
 const page=document.body.dataset.page;
 const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav-links");
@@ -117,9 +118,7 @@ function loadGallery(entries,type){
 }
 function home(entries){
  const photos=entries.filter(e=>e.type==="photo");
- const hero=photos.find(e=>e.featured)||photos.find(e=>e.id==="frame4")||photos[0];
- if(hero){const img=$("hero-image");const source=hero.id==="frame4"&&!hero.size?hero.media:hero.preview||hero.media;if(img.getAttribute("src")!==source){const next=new Image();next.onload=()=>{img.src=source;img.alt=hero.title;};next.src=source;}else img.alt=hero.title;$("hero-credit").textContent=hero.caption||hero.title;}
- else{$("hero-image").hidden=true;$("hero-credit").textContent="";}
+ const hero=selectFilmEntries(entries,"home")[0]||photos[0];
  const priority=[...photos.filter(e=>e.featured&&e.id!==hero?.id),...photos.filter(e=>["frame10","frame9","frame8"].includes(e.id)&&e.id!==hero?.id),...photos.filter(e=>e.id!==hero?.id)];
  const selected=[...new Map(priority.map(e=>[e.id,e])).values()].slice(0,3);
  const target=$("home-frames");selected.forEach((e,i)=>target.append(mediaCard(e,()=>openViewer(selected,i),i<2)));
@@ -147,18 +146,11 @@ if(["home","photos","videos","writings","writing"].includes(page)){
   for(let i=0;i<(page==="home"?3:6);i++){const dummy=el("figure","photo-entry loading-frame");dummy.setAttribute("aria-hidden","true");dummy.append(el("div","media-button"),el("span","loading-caption"));placeholder.append(dummy);}
  }
  const {entries,offline}=await getPublicEntries();
+ updateFilmArtwork(entries,offline);
  if(placeholder){placeholder.replaceChildren();placeholder.removeAttribute("aria-busy");}
  if(offline&&$("archive-status"))$("archive-status").textContent="Showing the original archive; live updates are temporarily unavailable.";
  if(page==="home")home(entries);
- else if(page==="photos"){
-  loadGallery(entries,"photo");
-  const art=$("motif-photo");
-  if(art&&!offline){
-   const photos=entries.filter(e=>e.type==="photo"&&e.preview);
-   const selected=photos.find(e=>e.featured&&e.id!=="frame4")||photos.find(e=>e.id==="frame7")||photos[0];
-   if(selected){art.addEventListener("load",()=>art.classList.add("motif-photo-ready"),{once:true});art.src=selected.preview;}
-  }
- }
+ else if(page==="photos")loadGallery(entries,"photo");
  else if(page==="videos")loadGallery(entries,"video");
  else if(page==="writings")loadGallery(entries,"writing");
  else writing(entries);
