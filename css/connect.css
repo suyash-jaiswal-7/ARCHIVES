@@ -1,142 +1,18 @@
-.connect-page {
-    max-width: 720px;
-    margin: 120px auto;
-    padding: 0 24px;
-}
-
-.connect-links {
-    margin-top: 60px;
-}
-
-.connect-links a {
-    display: block;
-    color: silver;
-    text-decoration: none;
-    margin-bottom: 18px;
-    font-size: 1.05rem;
-}
-
-.connect-links a:hover {
-    color: white;
-}
-
-.leave-trace,
-.visitor-notes {
-    margin-top: 120px;
-}
-
-.leave-trace h2,
-.visitor-notes h2 {
-    font-weight: normal;
-    margin-bottom: 30px;
-}
-
-#guestbookForm {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-#guestbookForm input,
-#guestbookForm textarea {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-    color: white;
-    font-family: Georgia, serif;
-    font-size: 1rem;
-    padding: 12px 0;
-}
-
-#guestbookForm textarea {
-    min-height: 120px;
-}
-
-#guestbookForm input:focus,
-#guestbookForm textarea:focus {
-    outline: none;
-    border-bottom-color: silver;
-}
-.connect-links a {
-    position: relative;
-    width: fit-content;
-}
-
-.connect-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0%;
-    height: 1px;
-    background: silver;
-    transition: width 0.3s ease;
-}
-
-.connect-links a:hover::after {
-    width: 100%;
-}
-
-.trace-text {
-    color: silver;
-    margin-bottom: 40px;
-}
-.note {
-    margin-bottom: 60px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-.note h3 {
-    font-weight: normal;
-    margin-bottom: 12px;
-}
-
-.note p {
-    color: silver;
-    line-height: 1.8;
-    margin-bottom: 12px;
-}
-
-.note span {
-    color: gray;
-    font-size: 0.8rem;
-}
-
-.email-block {
-    margin-bottom: 24px;
-}
-
-.email-address {
-    color: gray;
-    font-size: 0.85rem;
-    margin-top: 6px;
-    letter-spacing: 0.2px;
-}
-
-.email-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 6px;
-}
-
-.email-address {
-    color: gray;
-    font-size: 0.85rem;
-    letter-spacing: 0.2px;
-}
-
-.copy-btn {
-    background: transparent;
-    border: none;
-    color: silver;
-    cursor: pointer;
-    font-size: 0.8rem;
-    font-family: Arial, sans-serif;
-    transition: color 0.2s ease;
-}
-
-.copy-btn:hover {
-    color: white;
-}
+.connect-page{max-width:760px;margin:auto;padding:68px 25px 85px}
+.connect-page .entry-title{font:400 clamp(62px,9vw,112px)/1 var(--serif);letter-spacing:-.07em}
+.connect-page .entry-quote{font:400 21px/1.7 var(--serif);margin:15px 0;color:var(--muted);max-width:600px}
+.connect-links{display:grid;gap:15px;padding:28px 0;border-block:1px solid var(--line);margin:35px 0}
+.connect-links a{width:fit-content;transition:color .2s}.connect-links a:hover{color:var(--accent)}
+.email-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.email-address,.trace-text{color:var(--muted);font-size:14px}
+.copy-btn{border:1px solid var(--line);background:transparent;padding:4px 10px;cursor:pointer;color:var(--paper);font-size:13px}
+.leave-trace,.visitor-notes{margin:65px 0 10px}
+.leave-trace h2,.visitor-notes h2{font:400 38px/1.2 var(--serif);letter-spacing:-.04em;margin-bottom:10px}
+#guestbookForm{display:grid;gap:12px;margin-top:20px}
+#guestbookForm input,#guestbookForm textarea{border:1px solid var(--line);background:#181818;padding:13px;border-radius:2px;min-height:45px}
+#guestbookForm textarea{min-height:110px;resize:vertical}
+#guestbookForm button{justify-self:start}
+.note{padding:20px 0;border-bottom:1px solid var(--line)}
+.note h3{font:400 22px var(--serif)}
+.note p{white-space:pre-wrap;color:#c3c1bb;overflow-wrap:anywhere}
+.note span{color:var(--muted);font-size:12px}

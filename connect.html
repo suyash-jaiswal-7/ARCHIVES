@@ -7,25 +7,16 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/connect.css">
+  <link rel="icon" href="assets/favicon.svg">
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">ARCHIVES</a>
-
-        <div class="nav-links">
-            <a href="writings.html">Readings</a>
-            <a href="photography.html">Frames</a>
-            <a href="about.html">About</a>
-            <a href="connect.html">Connect</a>
-        </div>
-    </nav>
+    <nav class="navbar"><a href="index.html" class="logo">ARCHIVES<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button><div class="nav-links" id="main-nav"><a href="writings.html">Readings</a><a href="photography.html">Frames</a><a href="motion.html">Motion</a><a href="about.html">About</a><a href="connect.html" aria-current="page">Connect</a></div></nav>
 
    <main class="connect-page">
 
     <h1 class="entry-title">
-        CONNECT
-        <span class="entry-line"></span>
+        Connect<span>.</span>
     </h1>
 
     <p class="entry-quote">
@@ -76,12 +67,12 @@
 
             <input
                 type="text"
-                id="name"
+                id="name" aria-label="Your name" required maxlength="80"
                 placeholder="Your name"
             >
 
             <textarea
-                id="message"
+                id="message" aria-label="Your note" required maxlength="1000"
                 placeholder="A few words..."
             ></textarea>
 
@@ -93,13 +84,16 @@
     </section>
 
     <section class="visitor-notes">
+        <p class="trace-text">Notes are saved on this browser only.</p>
         <h2>Visitor Notes</h2>
 
         <div id="notesContainer"></div>
     </section>
 
 </main>
-    <script src="js/connect.js"></script>
+    <footer class="site-footer"><div><a class="logo" href="index.html">ARCHIVES<span>.</span></a><p>© 2026 — Suyash Jaiswal</p></div><div class="socials"><a href="https://instagram.com/suyashjaiswal___/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/suyashjaiswal7" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/suyash-jaiswal-7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="admin/">Studio</a></div></footer>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/connect.js"></script>
 
 </body>
 </html>

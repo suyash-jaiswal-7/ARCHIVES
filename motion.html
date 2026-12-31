@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>Motion | ARCHIVES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css"><link rel="icon" href="assets/favicon.svg">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="videos">
+  <nav class="navbar"><a href="index.html" class="logo">ARCHIVES<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button><div class="nav-links" id="main-nav"><a href="writings.html">Readings</a><a href="photography.html">Frames</a><a href="motion.html" aria-current="page">Motion</a><a href="about.html">About</a><a href="connect.html">Connect</a></div></nav>
+  <main class="frames archive-page">
+    <header class="page-heading"><div><h1>Motion<span>.</span></h1><p>Moving images and visual diaries.</p></div><span id="entry-count" class="count"></span></header>
+    <div class="gallery-tools">
+      <label class="search-label"><span class="sr-only">Search clips</span><input type="search" id="search" placeholder="Search clips"></label>
+      <select id="collection-filter" aria-label="Filter by collection"><option value="">All collections</option></select>
+      <div class="view-switch" aria-label="Gallery layout"><button data-layout="grid" aria-pressed="true" title="Grid view">Grid</button><button data-layout="list" aria-pressed="false" title="Large view">Large</button></div>
+    </div>
+    <section class="frames-list" id="media-list" aria-live="polite"></section>
+    <p class="empty-state" id="empty-state" hidden>No clips here yet.</p>
+    <p id="archive-status" class="archive-status" role="status"></p>
+  </main>
+  <footer class="site-footer"><div><a class="logo" href="index.html">ARCHIVES<span>.</span></a><p>© 2026 — Suyash Jaiswal</p></div><div class="socials"><a href="https://instagram.com/suyashjaiswal___/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/suyashjaiswal7" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/suyash-jaiswal-7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="admin/">Studio</a></div></footer>
+</body>
+</html>
