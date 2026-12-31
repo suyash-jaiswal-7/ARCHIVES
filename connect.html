@@ -62,19 +62,21 @@
     <section class="leave-trace">
         <h2>Leave a Trace</h2>
         <p class="trace-text">
-    A few words are enough.
+    A few words are enough. Your note is sent privately to Suyash.
 </p>
 
-        <form id="guestbookForm">
+        <form id="guestbookForm" name="visitor-note" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="visitor-note">
+            <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
             <input
                 type="text"
-                id="name" aria-label="Your name" required maxlength="80"
+                id="name" name="name" autocomplete="name" aria-label="Your name" required maxlength="80"
                 placeholder="Your name"
             >
 
             <textarea
-                id="message" aria-label="Your note" required maxlength="1000"
+                id="message" name="message" aria-label="Your note" required maxlength="1000"
                 placeholder="A few words..."
             ></textarea>
 
@@ -82,14 +84,8 @@
                 Leave Note
             </button>
 
+            <p id="noteStatus" class="note-status" role="status" aria-live="polite"></p>
         </form>
-    </section>
-
-    <section class="visitor-notes">
-        <p class="trace-text">Notes are saved on this browser only.</p>
-        <h2>Visitor Notes</h2>
-
-        <div id="notesContainer"></div>
     </section>
 
 </main>
