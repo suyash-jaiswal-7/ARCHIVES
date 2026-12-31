@@ -1,6 +1,6 @@
 import {el,api,kinds,dateLabel,formatWriting,readRemoteMedia} from "./archive.js";
 const $=id=>document.getElementById(id);
-let entries=[],draft=null,file=null,previewUrl=null,filter="all",uploadId=null,busy=false,previewing=false,dirty=false;
+let entries=[],draft=null,file=null,previewUrl=null,filter="all",uploadIds=[],busy=false,previewing=false,dirty=false;
 const editor=$("editor"),form=$("entry-form");
 const labels={all:"All entries",photo:"Frames",video:"Motion",writing:"Readings",draft:"Drafts",private:"Private",published:"Published",hidden:"Hidden originals"};
 const maxPhoto=12*1024*1024,maxVideo=40*1024*1024;
@@ -19,7 +19,7 @@ function render(){
  if(!shown.length){list.append(el("p","empty-state",query?"No matching entries.":"Nothing in this section yet."));return;}
  for(const item of shown){
   const row=el("button","studio-entry");row.type="button";row.setAttribute("aria-label","Edit "+item.title);
-  const thumb=el("span","studio-thumb");if(item.type==="photo"&&item.media){const img=el("img");img.src=item.legacyMedia&&!item.size?"../"+item.legacyMedia:item.media;img.alt="";img.loading="lazy";thumb.append(img);}else thumb.textContent=item.type==="video"?"▷":"Aa";
+  const thumb=el("span","studio-thumb");if(item.type==="photo"&&item.media){const img=el("img");const source=item.preview||item.media;img.src=source.startsWith("/")?source:"../"+source;img.alt="";img.loading="lazy";thumb.append(img);}else thumb.textContent=item.type==="video"?"▷":"Aa";
   const title=el("span","studio-entry-title");title.append(el("strong","",item.title),el("small","",[kinds[item.type],item.collection,dateLabel(item),item.legacy?"Original":""].filter(Boolean).join(" · ")));
   const state=item.status==="hidden"?"Hidden":item.status==="draft"?"Draft":item.visibility==="private"?"Private":"Published";
   row.append(thumb,title,el("span","entry-status "+state.toLowerCase(),state),el("span","entry-edit","Edit"));row.addEventListener("click",()=>openEditor(item));list.append(row);
@@ -69,7 +69,7 @@ function renderMedia(){
 }
 function openEditor(item,type="photo"){
  draft=item?{...item}:{id:crypto.randomUUID(),type,title:"",caption:"",body:"",date:localDate(),location:"",collection:"",visibility:"private",status:"draft",featured:false,legacy:false};
- file=null;uploadId=null;previewing=false;dirty=false;if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
+ file=null;uploadIds=[];previewing=false;dirty=false;if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
  $("entry-file").value="";
  $("editor-subtitle").textContent=item?"Edit entry":"New entry";
  for(const key of ["type","title","caption","body","date","location","collection","visibility"]){$("entry-"+key).value=draft[key]||"";}
@@ -117,11 +117,24 @@ function setBusy(value){
  if(!value&&draft?.legacy){$("entry-type").disabled=true;$("entry-visibility").disabled=true;}
  $("editor").classList.toggle("busy",value);
 }
-async function upload(data,selectedFile){
+async function makePhotoPreview(selectedFile){
+ const url=URL.createObjectURL(selectedFile);
+ try{
+  const source=new Image();source.src=url;await source.decode();
+  const scale=Math.min(1,1200/Math.max(source.naturalWidth,source.naturalHeight));
+  const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.naturalWidth*scale));canvas.height=Math.max(1,Math.round(source.naturalHeight*scale));
+  const context=canvas.getContext("2d");if(!context)return null;
+  context.drawImage(source,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.78));
+  if(blob?.type==="image/webp"&&blob.size>0&&blob.size<=1024*1024&&blob.size<selectedFile.size)return blob;
+  return null;
+ }catch{return null;}finally{URL.revokeObjectURL(url);}
+}
+async function upload(data,selectedFile,label="original"){
  const begin=await api("beginUpload",{method:"POST",body:{entryId:data.id,kind:data.type,mime:selectedFile.type,size:selectedFile.size}});
- uploadId=begin.id;$("upload-progress").hidden=false;$("upload-bar").value=0;
+ uploadIds.push(begin.id);$("upload-progress").hidden=false;$("upload-bar").value=0;
  for(let i=0;i<begin.parts;i++){
-  $("upload-label").textContent="Uploading part "+(i+1)+" of "+begin.parts+"…";
+  $("upload-label").textContent="Uploading "+label+" · "+(i+1)+" of "+begin.parts+"…";
   const part=selectedFile.slice(i*begin.chunkSize,(i+1)*begin.chunkSize);
   await api("chunk",{method:"POST",params:{upload:begin.id,index:String(i)},body:part,raw:true});
   $("upload-bar").value=Math.round((i+1)/begin.parts*100);
@@ -136,13 +149,20 @@ async function save(status){
  if(data.type!=="writing"&&!file&&(!draft.media||draft.type!==data.type)){error("Choose a media file.");return;}
  setBusy(true);error("");$("upload-progress").hidden=true;
  try{
-  if(file&&data.type!=="writing")data.uploadId=await upload(data,file);
-  const result=await api("save",{method:"POST",body:data});uploadId=null;
+  if(file&&data.type!=="writing"){
+   data.uploadId=await upload(data,file);
+   if(data.type==="photo"){
+    $("upload-label").textContent="Preparing fast gallery preview…";
+    const preview=await makePhotoPreview(file);
+    if(preview)data.previewId=await upload(data,preview,"gallery preview");
+   }
+  }
+  const result=await api("save",{method:"POST",body:data});uploadIds=[];
   entries=[result.entry,...entries.filter(e=>e.id!==result.entry.id)];
   dirty=false;editor.close();
   notice(status==="draft"?"Draft saved.":data.visibility==="private"?"Saved privately.":"Published to the archive.");
   await load().catch(()=>render());
- }catch(e){error(e.message);if(uploadId){await api("cancelUpload",{method:"POST",body:{id:uploadId}}).catch(()=>{});uploadId=null;}}
+ }catch(e){error(e.message);await Promise.allSettled(uploadIds.map(id=>api("cancelUpload",{method:"POST",body:{id}})));uploadIds=[];}
  finally{setBusy(false);$("upload-progress").hidden=true;}
 }
 form.addEventListener("submit",e=>{e.preventDefault();save("published");});

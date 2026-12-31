@@ -14,10 +14,10 @@ The 14 original photographs and three readings are migrated into `data/legacy.js
 without rewriting the captions or body text. Existing links such as
 `writing.html?id=1` still work. The original images remain in `assets/images`.
 
-- Photo-led monochrome homepage, original photographs, responsive navigation.
+- Photo-led sunset homepage, warm olive/terracotta palette, locally hosted typography, responsive navigation.
 - Grid/large gallery, fullscreen viewer, keyboard navigation, collection filters, search.
 - Motion page for video clips; reader-friendly typography, reading progress and next/previous readings.
-- Native page and image transitions with reduced-motion support.
+- Gentle page crossfades, uniform 4:5 gallery previews, soft image decoding fades and reduced-motion support. Original photos are preserved; optimized WebP derivatives are in assets/previews. New uploaded photos automatically get a lightweight preview when browser conversion is supported. Full originals remain available in the viewer and for download.
 - Owner-only Studio at `/admin/` for creating, editing, deleting, downloading, and featuring entries.
 - Draft/public/private visibility and a server-backed archive shared across devices.
 - Public site remains static with a read-only original-content fallback if live storage is down.
@@ -46,10 +46,15 @@ database account is necessary; Netlify Blobs provides the structured records and
 binary storage as part of the existing Netlify project. Verify the storage usage
 and current plan limits in Netlify; usage is not guaranteed unlimited or free.
 
-Then open **https://archives-suyash.netlify.app/admin/**, sign in with the owner
-password, and add a photograph, clip, or reading. New entries default to private.
-Saving a draft does not publish it. A published private entry remains visible only
-inside Studio; a published public entry appears on the website.
+Then open **https://archives-suyash.netlify.app/admin/** and sign in with the owner password.
+
+1. Choose Photograph, Video clip, or Writing.
+2. Choose/drop a file (or type the writing), add a title, and optionally add a caption, date, location and collection.
+3. Choose Private to keep it owner-only, or Public to show it to visitors.
+4. Choose Save draft to continue later, Save privately to keep it in Studio, or Publish entry to make a public entry visible.
+5. Use All entries or the filters to edit, download an original, or delete a new entry. A public entry can be made private again by editing its visibility. Existing historic public source files cannot be made private retroactively.
+
+No GitHub edits or redeploys are needed for routine publishing. The Studio sends files to the server; uploaded originals and generated previews reside in Netlify Blobs, and the public page reads the current published records.
 
 ### Media limits and backups
 

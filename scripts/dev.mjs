@@ -12,7 +12,7 @@ const root=resolve(".");
 const store=new MemoryStore();
 const previewEnv={ARCHIVES_ADMIN_PASSWORD:process.env.ARCHIVES_ADMIN_PASSWORD||"local-preview-password-only",ARCHIVES_SESSION_SECRET:process.env.ARCHIVES_SESSION_SECRET||randomBytes(32).toString("hex")};
 const handler=createHandler({store,env:previewEnv,clientIp:"local-review"});
-const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".png":"image/png"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".woff":"font/woff",".png":"image/png"};
 const arg=(name)=>{const i=process.argv.indexOf(name);return i>=0?process.argv[i+1]:undefined;};
 const port=Number(arg("--port")||process.env.PORT||4173);
 const host=arg("--host")||"127.0.0.1";

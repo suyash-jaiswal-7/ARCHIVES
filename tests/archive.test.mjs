@@ -83,3 +83,28 @@ test("invalid file signatures and invalid ranges rejected",async()=>{
  assert.equal((await f.post("chunk",new Uint8Array(20),{params:{upload:b.id,index:"0"},raw:true})).status,415);
  assert.equal(parseRange("bytes=2-6",10).start,2);assert.equal(parseRange("bytes=-3",10).start,7);assert.equal(parseRange("bytes=30-",10),false);assert.equal(parseRange("bytes=0-2,5-6",10),false);
 });
+test("photo previews use the same visibility gate and lifecycle as full originals",async()=>{
+ const f=fixture();await f.login();const id=randomUUID();
+ const put=async(mime,bytes)=>{
+  const b=await (await f.post("beginUpload",{entryId:id,kind:"photo",mime,size:bytes.length})).json();
+  assert.equal((await f.post("chunk",bytes,{params:{upload:b.id,index:"0"},raw:true})).status,200);
+  assert.equal((await f.post("finishUpload",{id:b.id})).status,200);return b.id;
+ };
+ const original=await put("image/jpeg",new Uint8Array([255,216,255,224,42,43]));
+ const preview=await put("image/webp",new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80]));
+ const row={...base,id,type:"photo",body:"",uploadId:original,previewId:preview,status:"published"};
+ const saved=await (await f.post("save",row)).json();
+ assert.match(saved.entry.preview,/variant=preview/);
+ const params={id,variant:"preview",v:preview};
+ assert.equal((await f.call("media",{params})).status,404);
+ assert.equal((await f.call("media",{params,auth:true})).headers.get("content-type"),"image/webp");
+ assert.equal((await f.post("cancelUpload",{id:preview})).status,200);
+ assert.equal(f.store.records.has("upload/"+preview),true);
+ assert.equal((await f.post("save",{...row,uploadId:undefined,previewId:undefined,visibility:"public"})).status,200);
+ assert.equal((await f.call("media",{params})).status,200);
+ assert.equal((await f.post("save",{...row,uploadId:undefined,previewId:undefined,visibility:"private"})).status,200);
+ assert.equal((await f.call("media",{params})).status,404);
+ assert.equal((await f.post("delete",{id})).status,200);
+ assert.equal(f.store.records.has("upload/"+preview),false);
+ assert.equal(f.store.records.has("upload/"+original),false);
+});

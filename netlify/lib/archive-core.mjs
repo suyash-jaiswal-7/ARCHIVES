@@ -56,8 +56,9 @@ function allowedSignature(type,bytes){
  return false;
 }
 function exposed(row,admin=false){
- const {mediaId,legacyMedia,deleted,updatedAt,order,...safe}=row;
- return {...safe,legacyMedia:legacyMedia||null,media:mediaId?"/.netlify/functions/archive?action=media&id="+encodeURIComponent(row.id)+"&v="+encodeURIComponent(mediaId):legacyMedia||null,size:row.size||0,mediaType:row.mediaType||null,updatedAt:admin?(updatedAt||""):undefined};
+ const {mediaId,previewId,legacyMedia,deleted,updatedAt,order,...safe}=row;
+ const preview=previewId?"/.netlify/functions/archive?action=media&variant=preview&id="+encodeURIComponent(row.id)+"&v="+encodeURIComponent(previewId):row.type==="photo"&&!mediaId&&legacyMedia?"assets/previews/"+row.id+".webp":null;
+ return {...safe,legacyMedia:legacyMedia||null,media:mediaId?"/.netlify/functions/archive?action=media&id="+encodeURIComponent(row.id)+"&v="+encodeURIComponent(mediaId):legacyMedia||null,preview,size:row.size||0,mediaType:row.mediaType||null,updatedAt:admin?(updatedAt||""):undefined};
 }
 async function boundedJSON(req,max=160000){
  const length=Number(req.headers.get("content-length")||0);
@@ -85,7 +86,7 @@ export function createHandler({store,env=process.env,clientIp="unknown"}){
   if(!uid(id))return;
   const manifest=await getJSON(uploadKey(id));if(!manifest)return;
   // Never delete content currently referenced by a saved entry.
-  const current=await getEntry(manifest.entryId);if(current?.mediaId===id)return;
+  const current=await getEntry(manifest.entryId);if(current?.mediaId===id||current?.previewId===id)return;
   await Promise.allSettled(Array.from({length:manifest.parts},(_,i)=>store.delete(chunkKey(id,i))));
   await store.delete(uploadKey(id));
  }
@@ -98,9 +99,10 @@ export function createHandler({store,env=process.env,clientIp="unknown"}){
  }
  async function mediaResponse(req,params,owner){
   const id=params.get("id"),row=await getEntry(id);
-  if(params.get("v")&&params.get("v")!==row?.mediaId)return fail("Media not found.",404);
-  if(!row||!row.mediaId||(!publicRow(row)&&!owner)||row.status==="hidden")return fail("Media not found.",404);
-  const m=await getJSON(uploadKey(row.mediaId));
+  const selected=params.get("variant")==="preview"?row?.previewId:row?.mediaId;
+  if(params.get("v")&&params.get("v")!==selected)return fail("Media not found.",404);
+  if(!row||!selected||(!publicRow(row)&&!owner)||row.status==="hidden")return fail("Media not found.",404);
+  const m=await getJSON(uploadKey(selected));
   if(!m?.complete||!MIME[m.kind]?.has(m.mime))return fail("Media not found.",404);
   const range=parseRange(req.headers.get("range"),m.size);
   let headers=new Headers({...noStore,"Content-Type":m.mime,"Accept-Ranges":"bytes","Content-Disposition":"inline","Content-Security-Policy":"default-src 'none'"});
@@ -189,29 +191,36 @@ export function createHandler({store,env=process.env,clientIp="unknown"}){
     if(!["photo","video","writing"].includes(type)||!title||!dateValid(date)||!["private","public"].includes(visibility)||!["draft","published"].includes(status))return fail("Provide a valid title, type, date, status and visibility.");
     if(isLegacy&&(visibility!=="public"||type!==old.type))return fail("Original repository entries remain public assets. You can hide them from the gallery but cannot make their original files private.");
     if(type==="writing"&&!body)return fail("Writing is empty.");
-    const row={id,type,title,caption,body:type==="writing"?body:"",date,author:old?.author||"Suyash Jaiswal",collection:field(b.collection,100),location:field(b.location,180),visibility,status,featured:!!b.featured,legacy:isLegacy,legacyMedia:old?.legacyMedia||null,order:old?.order??0,createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),mediaId:null,mediaType:null,size:0};
+    const row={id,type,title,caption,body:type==="writing"?body:"",date,author:old?.author||"Suyash Jaiswal",collection:field(b.collection,100),location:field(b.location,180),visibility,status,featured:!!b.featured,legacy:isLegacy,legacyMedia:old?.legacyMedia||null,order:old?.order??0,createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),mediaId:null,previewId:null,mediaType:null,size:0};
     if(type!=="writing"){
      if(b.uploadId){
       const m=uid(b.uploadId)?await getJSON(uploadKey(b.uploadId)):null;
       if(!m?.complete||m.entryId!==id||m.kind!==type)return fail("Upload is incomplete or does not belong to this entry.");
       row.mediaId=m.id;row.mediaType=m.mime;row.size=m.size;
+      if(b.previewId){
+       const p=uid(b.previewId)?await getJSON(uploadKey(b.previewId)):null;
+       if(type!=="photo"||!p?.complete||p.entryId!==id||p.id===m.id||p.kind!=="photo"||!["image/webp","image/jpeg"].includes(p.mime)||p.size>1024*1024)return fail("Invalid photo preview.");
+       row.previewId=p.id;
+      }
      }else if(old?.type===type){
-      row.mediaId=old.mediaId||null;row.mediaType=old.mediaType||null;row.size=old.size||0;
+      row.mediaId=old.mediaId||null;row.previewId=old.previewId||null;row.mediaType=old.mediaType||null;row.size=old.size||0;
      }
      if(!row.mediaId&&!row.legacyMedia)return fail("Please upload a media file.");
     }
     if(type==="writing"&&row.mediaId)return fail("Writing cannot contain standalone media.");
     await store.setJSON("entry/"+id,row);
     if(old?.mediaId&&old.mediaId!==row.mediaId)await removeUpload(old.mediaId).catch(()=>{});
+    if(old?.previewId&&old.previewId!==row.previewId)await removeUpload(old.previewId).catch(()=>{});
     return json({entry:exposed(row,true)});
    }
    if(action==="delete"){
     const {id}=await boundedJSON(req,4000),old=await getEntry(id);if(!old)return fail("Entry not found.",404);
     if(old.legacy){
      // Keep a tombstone so the original does not reappear in the live list.
-     await store.setJSON("entry/"+id,{...old,status:"hidden",featured:false,mediaId:null,mediaType:null,size:0,updatedAt:new Date().toISOString()});
+     await store.setJSON("entry/"+id,{...old,status:"hidden",featured:false,mediaId:null,previewId:null,mediaType:null,size:0,updatedAt:new Date().toISOString()});
     }else await store.delete("entry/"+id);
     if(old.mediaId)await removeUpload(old.mediaId).catch(()=>{});
+    if(old.previewId)await removeUpload(old.previewId).catch(()=>{});
     return json({ok:true,hidden:!!old.legacy});
    }
    return fail("Not found.",404);

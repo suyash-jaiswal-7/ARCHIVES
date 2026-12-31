@@ -15,7 +15,7 @@ export async function api(action, {method="GET",params={},body,raw=false}={}){
 export async function getPublicEntries(){
  try{return {entries:(await api("public")).entries,offline:false};}
  catch{
-  try{const r=await fetch("data/legacy.json");if(!r.ok)throw Error();return {entries:(await r.json()).map(e=>({...e,media:e.legacyMedia})),offline:true};}
+  try{const r=await fetch("data/legacy.json");if(!r.ok)throw Error();return {entries:(await r.json()).map(e=>({...e,media:e.legacyMedia,preview:e.type==="photo"&&e.legacyMedia?"assets/previews/"+e.id+".webp":null})),offline:true};}
   catch{return {entries:[],offline:true};}
  }
 }
