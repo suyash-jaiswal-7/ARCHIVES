@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Studio | ARCHIVES</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/admin.css"><link rel="icon" href="../assets/favicon.svg"><script type="module" src="../js/admin.js"></script></head>
+<body class="studio">
+ <header class="studio-header"><a class="logo" href="../index.html">ARCHIVES<span>.</span> <small>Studio</small></a><div><a class="text-link" href="../index.html">View archive</a><button id="logout" class="button" hidden>Sign out</button></div></header>
+ <main id="loading" class="login-panel"><p>Opening Studio…</p></main>
+ <main id="login" class="login-panel" hidden>
+  <h1>Private Studio<span>.</span></h1><p id="login-help">Sign in to manage your photographs, clips and readings.</p>
+  <form id="login-form">
+   <label for="password">Owner password</label><input id="password" type="password" placeholder="Your archive password" autocomplete="current-password" required>
+   <p id="login-error" class="form-error" role="alert" hidden></p>
+   <button class="button primary" type="submit">Sign in</button>
+  </form>
+ </main>
+ <main id="workspace" class="workspace" hidden>
+  <aside class="studio-sidebar">
+   <p class="sidebar-title">Archive</p>
+   <nav aria-label="Filter entries" id="studio-filters">
+    <button class="active" data-filter="all">All entries <span></span></button>
+    <button data-filter="photo">Frames <span></span></button>
+    <button data-filter="video">Motion <span></span></button>
+    <button data-filter="writing">Readings <span></span></button>
+    <button data-filter="draft">Drafts <span></span></button>
+    <button data-filter="private">Private <span></span></button>
+    <button data-filter="published">Published <span></span></button>
+    <button data-filter="hidden">Hidden originals <span></span></button>
+   </nav>
+   <div class="storage"><span>Stored new media</span><strong id="storage-size">0 B</strong><p>Keep an original backup of important memories.</p></div>
+  </aside>
+  <section class="studio-main">
+   <div class="studio-title"><div><h1>Your archive<span>.</span></h1><p>Keep, organize, and publish your moments.</p></div><button class="button primary" id="new-entry">+ New entry</button></div>
+   <p id="studio-notice" class="studio-notice" role="status" hidden></p>
+   <section class="quick-add" aria-label="Create a new entry">
+    <button data-new="photo"><span class="quick-icon">▧</span><strong>Photograph</strong><span>Add a frame</span></button>
+    <button data-new="video"><span class="quick-icon">▷</span><strong>Video clip</strong><span>Add motion</span></button>
+    <button data-new="writing"><span class="quick-icon">Aa</span><strong>Writing</strong><span>Add a reading</span></button>
+   </section>
+   <div class="studio-list-top"><h2 id="list-title">All entries</h2><input type="search" id="studio-search" placeholder="Search archive" aria-label="Search archive"></div>
+   <div id="entry-list" class="studio-list" aria-live="polite"></div>
+  </section>
+ </main>
+ <dialog id="editor" class="editor">
+  <form id="entry-form">
+   <div class="editor-top"><div><p id="editor-subtitle">New entry</p><h2 id="editor-title">Frame<span>.</span></h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Close editor">×</button></div>
+   <div class="editor-body">
+    <p class="form-error" id="editor-error" role="alert" hidden></p>
+    <label for="entry-type">Type</label><select id="entry-type"><option value="photo">Photograph</option><option value="video">Video clip</option><option value="writing">Writing</option></select>
+    <label for="entry-title">Title</label><input id="entry-title" type="text" placeholder="Give your moment a name" required maxlength="180">
+    <div id="media-field">
+      <label for="entry-file">Media</label>
+      <input id="entry-file" type="file" hidden>
+      <button id="drop-zone" class="drop-zone" type="button"><span class="drop-icon">＋</span><strong>Choose a file or drop it here</strong><small id="file-help">JPG, PNG, WebP, GIF, AVIF · up to 12 MB</small></button>
+      <div id="file-preview" class="file-preview" hidden></div><div class="file-meta" id="file-meta" hidden></div>
+    </div>
+    <div id="writing-field" hidden><div class="field-heading"><label for="entry-body">Your writing</label><button type="button" class="text-link" id="preview-writing">Preview</button></div>
+      <div class="format-toolbar"><button type="button" data-format="bold" title="Bold"><b>B</b></button><button type="button" data-format="italic" title="Italic"><i>I</i></button><button type="button" data-format="heading" title="Heading">H</button><button type="button" data-format="quote" title="Quote">❝</button></div>
+      <textarea id="entry-body" rows="11" maxlength="60000" placeholder="Write your thoughts…"></textarea><div id="writing-preview" class="reading-content" hidden></div><p class="field-hint" id="word-count">0 words</p>
+    </div>
+    <label for="entry-caption" id="caption-label">Caption</label><textarea id="entry-caption" rows="3" maxlength="3000" placeholder="A few words, if you like"></textarea>
+    <div class="form-grid"><div><label for="entry-date">Date (optional)</label><input type="date" id="entry-date"></div><div><label for="entry-location">Location (optional)</label><input id="entry-location" maxlength="180" placeholder="Location"></div></div>
+    <label for="entry-collection">Collection (optional)</label><input id="entry-collection" list="collection-options" maxlength="100" placeholder="e.g. Travel, evenings, old memories"><datalist id="collection-options"></datalist>
+    <div class="form-grid"><div><label for="entry-visibility">Visibility</label><select id="entry-visibility"><option value="private">Private — only you</option><option value="public">Public — visitors</option></select></div><label class="checkbox-label"><input type="checkbox" id="entry-featured"> Feature on homepage</label></div>
+    <p class="field-hint" id="visibility-help">Only published public entries appear on the website.</p>
+    <section id="download-section" hidden><button type="button" id="download-entry" class="button">Download original</button><p id="download-status" class="field-hint" role="status"></p></section>
+    <section id="delete-section" hidden><p id="delete-explainer" class="field-hint"></p><button type="button" id="delete-entry" class="delete-button">Delete entry</button></section>
+    <div id="upload-progress" hidden><progress id="upload-bar" value="0" max="100"></progress><p id="upload-label" role="status">Uploading…</p></div>
+   </div>
+   <div class="editor-footer"><button id="save-draft" class="button" type="button">Save draft</button><button id="publish-entry" class="button primary" type="submit">Save privately</button></div>
+  </form>
+ </dialog>
+</body>
+</html>

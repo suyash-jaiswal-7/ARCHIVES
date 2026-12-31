@@ -1,42 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Writings | ARCHIVES</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8"><title>Readings | ARCHIVES</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css"><link rel="icon" href="assets/favicon.svg">
+  <script type="module" src="js/main.js"></script>
 </head>
-<body>
-
-
-  <nav class="navbar">
-    <a href="index.html" class="logo">ARCHIVES</a>
-    <div class="nav-links">
-      <a href="writings.html">Readings</a>
-      <a href="photography.html">Frames</a>
-      <a href="about.html">About</a>
-      
-    </div>
-  </nav>
-
-
-  <main class="writings-list">
-    <h1 class="readings-heading">Readings from lived moments.</h1>
-    <div id="writings-container"></div>
-
+<body data-page="writings">
+  <nav class="navbar"><a href="index.html" class="logo">ARCHIVES<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button><div class="nav-links" id="main-nav"><a href="writings.html" aria-current="page">Readings</a><a href="photography.html">Frames</a><a href="motion.html">Motion</a><a href="about.html">About</a><a href="connect.html">Connect</a></div></nav>
+  <main class="writings-list archive-page">
+    <header class="page-heading"><div><h1>Readings<span>.</span></h1><p>Readings from lived moments.</p></div><span id="entry-count" class="count"></span></header>
+    <div class="gallery-tools"><label class="search-label"><span class="sr-only">Search readings</span><input type="search" id="search" placeholder="Search readings"></label><select id="collection-filter" aria-label="Filter by collection"><option value="">All collections</option></select></div>
+    <div id="writings-container" aria-live="polite"></div><p class="empty-state" id="empty-state" hidden>No matching readings.</p><p id="archive-status" class="archive-status" role="status"></p>
   </main>
-  <footer class="site-footer">
-  <p>© 2026 — ARCHIVES by Suyash Jaiswal</p>
-
-  <div class="socials">
-    <a href="https://instagram.com/suyashjaiswal___/" target="_blank">Instagram</a>
-    <a href="https://www.linkedin.com/in/suyashjaiswal7" target="_blank">LinkedIn</a>
-    <a href="https://github.com/suyash-jaiswal-7" target="_blank">GitHub</a>
-  </div>
-</footer>
-
-  <script src="js/writings.js"></script>
-  <script src="js/main.js"></script>
+  <footer class="site-footer"><div><a class="logo" href="index.html">ARCHIVES<span>.</span></a><p>© 2026 — Suyash Jaiswal</p></div><div class="socials"><a href="https://instagram.com/suyashjaiswal___/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/suyashjaiswal7" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/suyash-jaiswal-7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="admin/">Studio</a></div></footer>
 </body>
 </html>

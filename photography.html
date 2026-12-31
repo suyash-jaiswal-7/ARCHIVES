@@ -1,186 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Frames | ARCHIVES</title>
+  <meta charset="UTF-8"><title>Frames | ARCHIVES</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="icon" href="assets/favicon.svg">
+  <script type="module" src="js/main.js"></script>
 </head>
-<body>
-
- 
-  <nav class="navbar">
-    <a href="index.html" class="logo">ARCHIVES</a>
-    <div class="nav-links">
-      <a href="writings.html">Readings</a>
-      <a href="photography.html">Frames</a>
-      <a href="about.html">About</a>
-     
-
+<body data-page="photos">
+  <nav class="navbar"><a href="index.html" class="logo">ARCHIVES<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button><div class="nav-links" id="main-nav"><a href="writings.html">Readings</a><a href="photography.html" aria-current="page">Frames</a><a href="motion.html">Motion</a><a href="about.html">About</a><a href="connect.html">Connect</a></div></nav>
+  <main class="frames archive-page">
+    <header class="page-heading"><div><h1>Frames<span>.</span></h1><p>Moments that stayed, without explanation.</p></div><span id="entry-count" class="count"></span></header>
+    <div class="gallery-tools">
+      <label class="search-label"><span class="sr-only">Search frames</span><input type="search" id="search" placeholder="Search frames"></label>
+      <select id="collection-filter" aria-label="Filter by collection"><option value="">All collections</option></select>
+      <div class="view-switch" aria-label="Gallery layout"><button data-layout="grid" aria-pressed="true" title="Grid view">Grid</button><button data-layout="list" aria-pressed="false" title="Large view">Large</button></div>
     </div>
-
-
-  </nav>
-
-
-  <main class="frames">
-
-    <header class="frames-header">
-      <h1>Frames.</h1>
-      <p>Moments that stayed, without explanation.</p>
-    </header>
-
-    <section class="frames-list">
-
-
-
-      <div class="photo-entry">
-        <img src="assets/images/frame1.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Some walks feel longer than they are.<br>
-          Not because of distance, but because of thought.
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame2.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Still water holds moving stories.<br>
-          You just have to wait long enough.
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame3.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          The sea never asks where you came from.<br>
-          It only listens.
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame4.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Everyone was watching the sun.<br>
-          Few noticed the silence after.
-        </p>
-      </div>
-      <div class="photo-entry">
-        <img src="assets/images/frame11.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Carrying a world of colors through everyday survival.<br> 
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame5.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Some thoughts stay on paper.<br>
-          Some refuse to leave.
-        </p>
-      </div>
-      <div class="photo-entry">
-        <img src="assets/images/frame22.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Soft chaos of petals against a quiet sky.<br>
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame6.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Growth is quiet.<br>
-          It happens when no one is looking.
-        </p>
-      </div>
-      <div class="photo-entry">
-        <img src="assets/images/frame44.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Between concrete and canopy, the city breathes.<br>
-          
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame7.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Fragile things survive storms too.<br>
-          They just bend differently.
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame8.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Chaos has its own rhythm.<br>
-          You hear it once you stop resisting.
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame9.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Faith glows brighter in fading light.<br>
-          Maybe that’s why evenings feel heavy.
-        </p>
-      </div>
-
-      <div class="photo-entry">
-        <img src="assets/images/frame10.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Day ends quietly for some.<br>
-          For others, it lingers.
-        </p>
-      </div>
-      <div class="photo-entry">
-        <img src="assets/images/frame33.jpg" alt=""
-             loading="lazy"
-             style="max-height:60vh;width:auto;max-width:100%;margin:0 auto;display:block;">
-        <p class="caption" style="text-align:center;">
-          Where steel meets stories in the rhythm of a city.<br>
-        </p>
-      </div>
-
-    </section>
-    <footer class="site-footer">
-  <p>© 2026 — ARCHIVES by Suyash Jaiswal</p>
-
-  <div class="socials">
-    <a href="https://instagram.com/suyashjaiswal___/" target="_blank">Instagram</a>
-    <a href="https://www.linkedin.com/in/suyashjaiswal7" target="_blank">LinkedIn</a>
-    <a href="https://github.com/suyash-jaiswal-7" target="_blank">GitHub</a>
-  </div>
-</footer>
-
-
+    <section class="frames-list" id="media-list" aria-live="polite"></section>
+    <p class="empty-state" id="empty-state" hidden>No matching frames.</p>
+    <p id="archive-status" class="archive-status" role="status"></p>
   </main>
-<script src="js/main.js"></script>
+  <footer class="site-footer"><div><a class="logo" href="index.html">ARCHIVES<span>.</span></a><p>© 2026 — Suyash Jaiswal</p></div><div class="socials"><a href="https://instagram.com/suyashjaiswal___/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/suyashjaiswal7" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/suyash-jaiswal-7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="admin/">Studio</a></div></footer>
 </body>
 </html>
